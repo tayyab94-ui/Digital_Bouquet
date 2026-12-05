@@ -1,0 +1,114 @@
+* { box-sizing: border-box; }
+:root { --pink: #ffeaf0; --pink-deep: #f8cbd9; --ink: #8c5267; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; overflow: hidden; color: var(--ink);
+  background: radial-gradient(ellipse at 50% 45%, #fff9fa 0%, #ffedf2 48%, #fbd9e4 100%);
+  font-family: "DM Sans", sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+.stage { min-height: 100svh; position: relative; display: grid; place-items: center; overflow: hidden; }
+.soft-glow { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+.glow-one { width: 330px; height: 330px; top: -120px; left: -80px; background: #fff9d5a0; }
+.glow-two { width: 420px; height: 420px; right: -160px; bottom: -190px; background: #f4b9d580; }
+.intro { z-index: 3; text-align: center; padding: 28px; transition: opacity .8s, transform .8s; }
+.intro.hide { opacity: 0; transform: translateY(-20px); pointer-events: none; position: absolute; }
+.eyebrow { color: #bd8095; font-size: 10px; letter-spacing: .25em; }
+h1 { font: 500 clamp(40px, 7vw, 72px)/1.13 "Playfair Display", Georgia, serif; color: #a65f78; margin: 24px 0 30px; }
+h1 em { color: #df8da7; font-weight: 500; }
+.start-button { color: #fff; background: linear-gradient(135deg, #e98eaa, #cb7195); border: 0; border-radius: 999px; padding: 15px 23px; box-shadow: 0 10px 28px #d87e9c4a; transition: transform .2s, box-shadow .2s; }
+.start-button:hover { transform: translateY(-3px); box-shadow: 0 14px 32px #d87e9c66; }
+.start-button span { margin-left: 10px; }
+.hint { font-size: 11px; color: #c18ca0; margin-top: 18px; }
+.bloom-scene { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.bloom-scene.active { display: block; animation: sceneFade .9s both; }
+@keyframes sceneFade { from { opacity: 0; } to { opacity: 1; } }
+.bouquet-stage { position: absolute; left: 50%; bottom: -5px; width: min(680px, 100vw); height: min(94svh, 850px); transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; }
+.bouquet-art { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 16px 18px #b96d8b22); }
+.stem { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.bloom-scene.active .stem-1 { animation: growStem 2.7s .25s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-2 { animation: growStem 2.7s .4s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-3 { animation: growStem 2.7s .55s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-4 { animation: growStem 2.4s .7s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-5 { animation: growStem 2.4s .8s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-6 { animation: growStem 2.5s .65s cubic-bezier(.3,.7,.2,1) forwards; }
+.bloom-scene.active .stem-7 { animation: growStem 2.5s .75s cubic-bezier(.3,.7,.2,1) forwards; }
+@keyframes growStem { to { stroke-dashoffset: 0; } }
+.leaf { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.1); }
+.bloom-scene.active .leaf { animation: leafGrow .9s 2.35s ease-out forwards; }
+.bloom-scene.active .leaf-2 { animation-delay: 2.55s; }
+.bloom-scene.active .leaf-3 { animation-delay: 2.7s; }
+.bloom-scene.active .leaf-4 { animation-delay: 2.85s; }
+.bloom-scene.active .leaf-5 { animation-delay: 3s; }
+.bloom-scene.active .leaf-6 { animation-delay: 3.15s; }
+@keyframes leafGrow { to { opacity: 1; transform: scale(1); } }
+.flower { opacity: 0; transform-box: view-box; }
+.flower .petals { transform-box: fill-box; transform-origin: center; transform: scale(.06) rotate(-25deg); opacity: .2; }
+.bloom-scene.active .flower { animation: budAppear .4s 2.9s forwards; }
+.bloom-scene.active .flower-2 { animation-delay: 3.1s; }
+.bloom-scene.active .flower-3 { animation-delay: 3.25s; }
+.bloom-scene.active .flower-4 { animation-delay: 3.45s; }
+.bloom-scene.active .flower-5 { animation-delay: 3.55s; }
+.bloom-scene.active .flower-6 { animation-delay: 3.7s; }
+.bloom-scene.active .flower-7 { animation-delay: 3.8s; }
+@keyframes budAppear { to { opacity: 1; } }
+.bloom-scene.active .flower-1 .petals { animation: bloom .95s 3.05s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-2 .petals { animation: bloom 1s 3.25s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-3 .petals { animation: bloom .95s 3.4s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-4 .petals { animation: bloom .85s 3.6s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-5 .petals { animation: bloom .85s 3.7s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-6 .petals { animation: bloom .85s 3.85s cubic-bezier(.2,.8,.2,1) forwards; }
+.bloom-scene.active .flower-7 .petals { animation: bloom .85s 3.95s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes bloom { 0% { transform: scale(.06) rotate(-25deg); opacity: .2; } 70% { transform: scale(1.12) rotate(7deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.bloom-scene.active .bouquet-art { animation: bouquetLift 4.8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bouquetLift { 0% { transform: translateY(38%); } 75% { transform: translateY(0); } 100% { transform: translateY(0); } }
+.bottom-caption { position: absolute; bottom: 17px; left: 0; right: 0; margin: 0; text-align: center; color: #b56e88; font: italic 17px "Playfair Display", Georgia, serif; opacity: 0; animation: captionIn .8s 5s forwards; }
+.bottom-caption span { color: #e57f9d; }
+@keyframes captionIn { to { opacity: 1; } }
+.replay-button { position: absolute; top: 18px; right: 18px; border: 1px solid #d88da77a; background: #fff8faad; color: #ae6680; border-radius: 999px; padding: 9px 14px; font-size: 11px; opacity: 0; animation: captionIn .8s 5.2s forwards; }
+.sparkles { position: absolute; inset: 0; pointer-events: none; }
+.sparkle { position: absolute; color: #e6a2b8; animation: sparkle 2.5s ease-in-out infinite; }
+@keyframes sparkle { 0%,100% { opacity: .2; transform: scale(.7) rotate(0); } 50% { opacity: .9; transform: scale(1.2) rotate(25deg); } }
+.ambient-petal { position: absolute; top: -20px; width: 12px; height: 17px; border-radius: 80% 10% 80% 10%; background: #f39ab8; opacity: .65; animation: petalFall linear forwards; }
+@keyframes petalFall { to { transform: translate(var(--drift), 110vh) rotate(540deg); opacity: 0; } }
+/* Tablet and phone layouts */
+@media (max-width: 900px) {
+  .bouquet-stage { width: min(100vw, 620px); height: min(88svh, 760px); bottom: 1%; }
+}
+@media (max-width: 600px) {
+  .stage { min-height: 100svh; }
+  .intro { width: 100%; padding: 24px 20px; }
+  .eyebrow { font-size: 9px; letter-spacing: .2em; }
+  h1 { font-size: clamp(36px, 10vw, 54px); margin: 20px 0 25px; }
+  .start-button { padding: 14px 19px; font-size: 14px; }
+  .hint { font-size: 12px; }
+  .bouquet-stage { width: 100vw; height: 78svh; max-height: 680px; bottom: 5%; }
+  .bouquet-art { width: 100%; height: 100%; }
+  .bottom-caption { bottom: max(18px, env(safe-area-inset-bottom)); font-size: 14px; }
+  .replay-button { top: max(14px, env(safe-area-inset-top)); right: 12px; padding: 9px 12px; }
+  .music-button { top: max(14px, env(safe-area-inset-top)); left: 12px; padding: 9px 12px; }
+}
+@media (max-width: 380px) {
+  .bouquet-stage { height: 73svh; bottom: 7%; }
+  .bottom-caption { font-size: 12px; }
+  .start-button { font-size: 13px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .bouquet-stage { width: min(68vw, 620px); height: 94svh; bottom: 0; }
+  .bottom-caption { bottom: 8px; }
+  .intro { padding: 12px; }
+  h1 { font-size: clamp(28px, 6vw, 42px); margin: 10px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
+}
+
+.music-button {
+  position: absolute; z-index: 5; top: 18px; left: 18px;
+  border: 1px solid #d88da77a; background: #fff8fae8; color: #ae6680;
+  border-radius: 999px; padding: 9px 14px; font-size: 11px;
+  box-shadow: 0 4px 14px #b96d8b12;
+}
+.music-button:focus-visible, .replay-button:focus-visible, .start-button:focus-visible {
+  outline: 3px solid #d77f9c; outline-offset: 3px;
+}

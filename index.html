@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe8ef">
+  <title>A Bouquet for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="soft-glow glow-one"></div>
+    <div class="soft-glow glow-two"></div>
+    <div class="intro" id="intro">
+      <p class="eyebrow">A LITTLE GARDEN SURPRISE</p>
+      <h1>A little beauty<br><em>is about to bloom.</em></h1>
+      <button id="startButton" class="start-button">Watch the flowers bloom <span>✿</span></button>
+      <p class="hint">Tap to begin ♡</p>
+    </div>
+
+    <section class="bloom-scene" id="bloomScene" aria-label="A colorful bouquet growing and blooming">
+      <div class="ambient-petals" id="ambientPetals"></div>
+      <div class="bouquet-stage">
+        <svg class="bouquet-art" viewBox="0 0 600 720" role="img" aria-label="A vibrant bouquet of flowers growing from one point">
+          <defs>
+            <linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#398a50"/>
+              <stop offset=".5" stop-color="#69b95d"/>
+              <stop offset="1" stop-color="#267747"/>
+            </linearGradient>
+            <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#9bdd70"/>
+              <stop offset="1" stop-color="#25834c"/>
+            </linearGradient>
+            <linearGradient id="wrapGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#fff8e9"/>
+              <stop offset="1" stop-color="#f0c8b5"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Every stem starts at the same point at the bottom of the bouquet. -->
+          <g class="stems" fill="none" stroke="url(#stemGradient)" stroke-width="8" stroke-linecap="round">
+            <path class="stem stem-1" pathLength="1" d="M300 635 C280 510 205 390 145 190"/>
+            <path class="stem stem-2" pathLength="1" d="M300 635 C292 470 270 310 270 125"/>
+            <path class="stem stem-3" pathLength="1" d="M300 635 C315 475 365 315 430 175"/>
+            <path class="stem stem-4" pathLength="1" d="M300 635 C250 520 145 435 75 320"/>
+            <path class="stem stem-5" pathLength="1" d="M300 635 C350 520 455 430 525 310"/>
+            <path class="stem stem-6" pathLength="1" d="M300 635 C290 520 225 425 215 300"/>
+            <path class="stem stem-7" pathLength="1" d="M300 635 C320 520 390 420 390 285"/>
+          </g>
+
+          <!-- Leaves also grow out from the shared lower stem area. -->
+          <g class="leaves" fill="url(#leafGradient)">
+            <path class="leaf leaf-1" d="M285 520 C205 470 175 495 224 535 C249 552 270 541 285 520Z"/>
+            <path class="leaf leaf-2" d="M313 535 C385 473 423 496 374 540 C350 557 329 551 313 535Z"/>
+            <path class="leaf leaf-3" d="M263 460 C190 414 163 437 210 476 C232 492 250 480 263 460Z"/>
+            <path class="leaf leaf-4" d="M338 455 C410 397 441 425 394 467 C370 487 350 477 338 455Z"/>
+            <path class="leaf leaf-5" d="M295 575 C235 542 211 565 254 594 C273 606 289 592 295 575Z"/>
+            <path class="leaf leaf-6" d="M306 575 C365 535 392 557 350 591 C331 604 315 591 306 575Z"/>
+          </g>
+
+          <!-- Flower heads are closed buds until the stems finish growing. -->
+          <g class="flower flower-1" transform="translate(145 190)">
+            <g class="petals">
+              <ellipse cy="-27" rx="17" ry="34" fill="#ff477e"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ff9ab8" transform="rotate(45)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#f52f70" transform="rotate(90)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ffb0c5" transform="rotate(135)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ed347b" transform="rotate(180)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ff9ab8" transform="rotate(225)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ff477e" transform="rotate(270)"/>
+              <ellipse cy="-27" rx="17" ry="34" fill="#ffc0d0" transform="rotate(315)"/>
+            </g><circle r="13" fill="#ffd34e"/><circle r="5" fill="#9b5a24"/>
+          </g>
+          <g class="flower flower-2" transform="translate(270 125)">
+            <g class="petals">
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffcf35"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#fff18a" transform="rotate(45)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffad22" transform="rotate(90)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffe76a" transform="rotate(135)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffcf35" transform="rotate(180)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#fff18a" transform="rotate(225)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffad22" transform="rotate(270)"/>
+              <ellipse cy="-30" rx="19" ry="37" fill="#ffe76a" transform="rotate(315)"/>
+            </g><circle r="16" fill="#7a482b"/><circle r="8" fill="#c58a3b"/>
+          </g>
+          <g class="flower flower-3" transform="translate(430 175)">
+            <g class="petals">
+              <ellipse cy="-28" rx="18" ry="35" fill="#8b55dc"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#c9a0ff" transform="rotate(45)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#7138c4" transform="rotate(90)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#d9bdff" transform="rotate(135)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#8b55dc" transform="rotate(180)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#c9a0ff" transform="rotate(225)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#7138c4" transform="rotate(270)"/>
+              <ellipse cy="-28" rx="18" ry="35" fill="#d9bdff" transform="rotate(315)"/>
+            </g><circle r="13" fill="#ffdc58"/>
+          </g>
+          <g class="flower flower-4" transform="translate(75 320)">
+            <g class="petals">
+              <ellipse cy="-23" rx="15" ry="29" fill="#ff7950"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#ffbd65" transform="rotate(60)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#f34e5c" transform="rotate(120)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#ffc18b" transform="rotate(180)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#ff7950" transform="rotate(240)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#ffbd65" transform="rotate(300)"/>
+            </g><circle r="11" fill="#ffe05a"/>
+          </g>
+          <g class="flower flower-5" transform="translate(525 310)">
+            <g class="petals">
+              <ellipse cy="-23" rx="15" ry="29" fill="#21b9a4"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#8ce9ce" transform="rotate(60)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#168f9c" transform="rotate(120)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#b5f0dc" transform="rotate(180)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#21b9a4" transform="rotate(240)"/>
+              <ellipse cy="-23" rx="15" ry="29" fill="#8ce9ce" transform="rotate(300)"/>
+            </g><circle r="11" fill="#ffe05a"/>
+          </g>
+          <g class="flower flower-6" transform="translate(215 300)">
+            <g class="petals">
+              <ellipse cy="-22" rx="14" ry="27" fill="#ef65c7"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#ffb1e8" transform="rotate(60)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#d83caa" transform="rotate(120)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#ffd0f1" transform="rotate(180)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#ef65c7" transform="rotate(240)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#ffb1e8" transform="rotate(300)"/>
+            </g><circle r="10" fill="#ffe05a"/>
+          </g>
+          <g class="flower flower-7" transform="translate(390 285)">
+            <g class="petals">
+              <ellipse cy="-22" rx="14" ry="27" fill="#4e8dff"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#a9caff" transform="rotate(60)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#3264e9" transform="rotate(120)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#c2d9ff" transform="rotate(180)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#4e8dff" transform="rotate(240)"/>
+              <ellipse cy="-22" rx="14" ry="27" fill="#a9caff" transform="rotate(300)"/>
+            </g><circle r="10" fill="#ffe05a"/>
+          </g>
+
+          <!-- Simple tied bouquet wrap, anchored at the single stem origin. -->
+          <path class="wrap" d="M300 615 Q225 580 190 615 L245 700 Q300 720 355 700 L410 615 Q375 580 300 615Z" fill="url(#wrapGradient)" stroke="#e8bda9" stroke-width="3"/>
+          <path d="M300 630 Q267 651 244 700 Q300 719 356 700 Q333 651 300 630Z" fill="#eebda9" opacity=".65"/>
+          <path d="M275 620 Q300 642 325 620 Q337 638 300 658 Q263 638 275 620Z" fill="#e77d9a"/>
+          <path d="M300 650 C275 630 262 652 300 675 C338 652 325 630 300 650Z" fill="#d95e83"/>
+        </svg>
+      </div>
+      <div class="sparkles" id="sparkles"></div>
+      <p class="bottom-caption" id="bottomCaption">A little bouquet, just because. <span>♡</span></p>
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">♫ Music: Off</button>
+      <button class="replay-button" id="replayButton">Bloom again ↺</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
