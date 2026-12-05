@@ -73,25 +73,84 @@ h1 em { color: #df8da7; font-weight: 500; }
 @keyframes petalFall { to { transform: translate(var(--drift), 110vh) rotate(540deg); opacity: 0; } }
 /* Tablet and phone layouts */
 @media (max-width: 900px) {
-  .bouquet-stage { width: min(100vw, 620px); height: min(88svh, 760px); bottom: 1%; }
+  .bouquet-stage {
+    width: min(100vw, 620px);
+    height: min(92svh, 800px);
+    bottom: 0;
+  }
 }
 @media (max-width: 600px) {
-  .stage { min-height: 100svh; }
-  .intro { width: 100%; padding: 24px 20px; }
-  .eyebrow { font-size: 9px; letter-spacing: .2em; }
-  h1 { font-size: clamp(36px, 10vw, 54px); margin: 20px 0 25px; }
-  .start-button { padding: 14px 19px; font-size: 14px; }
-  .hint { font-size: 12px; }
-  .bouquet-stage { width: 100vw; height: 78svh; max-height: 680px; bottom: 5%; }
-  .bouquet-art { width: 100%; height: 100%; }
-  .bottom-caption { bottom: max(18px, env(safe-area-inset-bottom)); font-size: 14px; }
-  .replay-button { top: max(14px, env(safe-area-inset-top)); right: 12px; padding: 9px 12px; }
-  .music-button { top: max(14px, env(safe-area-inset-top)); left: 12px; padding: 9px 12px; }
+  .stage {
+    min-height: 100svh;
+  }
+
+  .intro {
+    width: 100%;
+    padding: 24px 20px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: .2em;
+  }
+
+  h1 {
+    font-size: clamp(36px, 10vw, 54px);
+    margin: 20px 0 25px;
+  }
+
+  .start-button {
+    padding: 14px 19px;
+    font-size: 14px;
+  }
+
+  .hint {
+    font-size: 12px;
+  }
+
+  /* Bouquet position adjusted for mobile */
+  .bouquet-stage {
+    width: 100vw;
+    height: 88svh;
+    max-height: 760px;
+    bottom: 0;
+  }
+
+  .bouquet-art {
+    width: 100%;
+    height: 100%;
+  }
+
+  .bottom-caption {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+
+  .replay-button {
+    top: max(14px, env(safe-area-inset-top));
+    right: 12px;
+    padding: 9px 12px;
+  }
+
+  .music-button {
+    top: max(14px, env(safe-area-inset-top));
+    left: 12px;
+    padding: 9px 12px;
+  }
 }
 @media (max-width: 380px) {
-  .bouquet-stage { height: 73svh; bottom: 7%; }
-  .bottom-caption { font-size: 12px; }
-  .start-button { font-size: 13px; }
+  .bouquet-stage {
+    height: 84svh;
+    bottom: 0;
+  }
+
+  .bottom-caption {
+    font-size: 12px;
+  }
+
+  .start-button {
+    font-size: 13px;
+  }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .bouquet-stage { width: min(68vw, 620px); height: 94svh; bottom: 0; }
