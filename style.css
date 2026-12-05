@@ -99,9 +99,9 @@ h1 em { color: #df8da7; font-weight: 500; }
   .intro { padding: 12px; }
   h1 { font-size: clamp(28px, 6vw, 42px); margin: 10px 0 14px; }
 }
-@media (prefers-reduced-motion: reduce) {
+/* @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
-}
+} */
 
 .music-button {
   position: absolute; z-index: 5; top: 18px; left: 18px;
